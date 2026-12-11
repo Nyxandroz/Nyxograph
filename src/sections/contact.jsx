@@ -45,7 +45,7 @@ function ContactForm() {
   const submit = e => {
     e.preventDefault();
     const body = `Nama: ${f.nama}\nEmail: ${f.email}\n\n${f.pesan}`;
-    window.location.href = `mailto:dikimiswanto@gmail.com?subject=${encodeURIComponent('Pesan dari ' + f.nama)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:kecdati@gmail.com?subject=${encodeURIComponent('Pesan dari ' + f.nama)}&body=${encodeURIComponent(body)}`;
   };
   return <form className="cc-card cc-plain" onSubmit={submit}>
     <h3 className="cc-title">Hubungi</h3>
@@ -128,7 +128,7 @@ export default function Contact() {
         <Comments/>
       </div>
       <div className="contact-bottom">
-        <div><span className="mono">DIRECT CONTACT</span><a href="mailto:dikimiswanto@gmail.com">NYXOGRAPH <ArrowUpRight size={14}/></a></div>
+        <div><span className="mono">DIRECT CONTACT</span><a href="mailto:kecdati@gmail.com">NYXOGRAPH <ArrowUpRight size={14}/></a></div>
         <span className="mono copyright">© 2026 NYX CREATIVE STUDIO</span>
       </div>
     </section>
