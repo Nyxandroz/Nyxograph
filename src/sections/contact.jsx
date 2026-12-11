@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowUpRight, ImagePlus, Mail, MessageSquare, Send, User } from 'lucide-react';
 import { GlassButton, GlassSubmit } from '../shared/ui';
 import { SOCIALS, SOCIAL_LOGO } from '../shared/socials';
+import { supabase } from '../supabase';
 
 const FIND_ME = [
   { key: 'instagram', name: 'Instagram', handle: '@nyxograph' },
@@ -17,7 +18,6 @@ const ago = ts => {
   return `${Math.floor(h / 24)} hari lalu`;
 };
 
-/* Foto profil dikecilkan ke 96x96 agar ringan disimpan di browser. */
 const shrink = file => new Promise(resolve => {
   const r = new FileReader();
   r.onload = () => {
@@ -69,20 +69,31 @@ function FindMe() {
 }
 
 function Comments() {
-  const [list, setList] = useState(() => { try { return JSON.parse(localStorage.getItem('dk-comments') || '[]'); } catch { return []; } });
+  const [list, setList] = useState([]);
   const [nama, setNama] = useState(''); const [teks, setTeks] = useState('');
   const [foto, setFoto] = useState(null); const [err, setErr] = useState('');
-  const save = l => { setList(l); try { localStorage.setItem('dk-comments', JSON.stringify(l)); } catch {} };
+
+  useEffect(() => {
+    supabase.from('comments').select('*').order('created_at', { ascending: false })
+      .then(({ data }) => {
+        if (data) setList(data.map(c => ({ id: c.id, nama: c.name, teks: c.comment, foto: c.avatar_url, ts: new Date(c.created_at).getTime() })));
+      });
+  }, []);
+
   const pick = async e => {
     const file = e.target.files?.[0]; if (!file) return;
     if (file.size > 5 * 1024 * 1024) { setErr('Ukuran file maksimal 5 MB'); e.target.value = ''; return; }
     setErr(''); setFoto(await shrink(file));
   };
-  const submit = e => {
+
+  const submit = async e => {
     e.preventDefault();
-    save([{ id: Date.now(), nama, teks, foto }, ...list]);
-    setNama(''); setTeks(''); setFoto(null);
+    const { data, error } = await supabase.from('comments').insert({ name: nama, comment: teks, avatar_url: foto }).select().single();
+    if (error) { setErr('Gagal kirim, coba lagi'); return; }
+    setList([{ id: data.id, nama: data.name, teks: data.comment, foto: data.avatar_url, ts: new Date(data.created_at).getTime() }, ...list]);
+    setNama(''); setTeks(''); setFoto(null); setErr('');
   };
+
   return <div className="cc-card cc-comments cc-plain">
     <h3 className="cc-head"><MessageSquare size={16}/> Komentar <span>({list.length})</span></h3>
     <form className="cc-form" onSubmit={submit}>
@@ -96,7 +107,7 @@ function Comments() {
     </form>
     <ul className="comment-list">{list.map(c => <li key={c.id} className="comment-item">
       {c.foto ? <img className="avatar" src={c.foto} alt=""/> : <span className="avatar ph">{c.nama[0]?.toUpperCase()}</span>}
-      <div><div className="ci-top"><b>{c.nama}</b><span className="mono">{ago(c.id)}</span></div><p>{c.teks}</p></div>
+      <div><div className="ci-top"><b>{c.nama}</b><span className="mono">{ago(c.ts)}</span></div><p>{c.teks}</p></div>
     </li>)}</ul>
   </div>;
 }
