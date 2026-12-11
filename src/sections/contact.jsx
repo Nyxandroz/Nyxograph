@@ -89,7 +89,7 @@ function Comments() {
   const submit = async e => {
     e.preventDefault();
     const { data, error } = await supabase.from('comments').insert({ name: nama, comment: teks, avatar_url: foto }).select().single();
-    if (error) { setErr('Gagal kirim, coba lagi'); return; }
+    if(error) setErr('Gagal: ' + error.message)
     setList([{ id: data.id, nama: data.name, teks: data.comment, foto: data.avatar_url, ts: new Date(data.created_at).getTime() }, ...list]);
     setNama(''); setTeks(''); setFoto(null); setErr('');
   };
