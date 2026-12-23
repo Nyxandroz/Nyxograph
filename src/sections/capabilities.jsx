@@ -1,5 +1,5 @@
 import React from 'react';
-import { Glass } from '../shared/ui';
+
 
 const skills = [
   { tag: 'VIDEO', label: 'POST-PRODUCTION', title: 'Video Editing',
@@ -17,13 +17,13 @@ export default function Capabilities() {
     <section className="section-shell section-pad" id="skills">
       <div className="section-kicker"><span>03 — CAPABILITIES</span><span>SKILLS & SOFTWARE</span></div>
       <div className="section-heading"><div><p className="eyebrow">WHAT I DO</p><h2>Crafting with<br/><em>intention.</em></h2></div><p className="muted heading-note">Setiap detail punya peran. Dari konsep hingga final render, saya fokus pada visual yang menyampaikan pesan.</p></div>
-      <div className="craft-grid">{skills.map((s, i) => <Glass key={s.title} wrapClassName="craft-cell" className="craft-card">
+            <div className="craft-grid">{skills.map((s, i) => <div key={s.title} className="craft-cell"><div className="craft-card">
         <div className="craft-top mono"><span>#{i + 1}</span><span className="craft-date">{s.tag}</span></div>
         <p className="craft-org mono">{s.label}</p>
         <h3>{s.title}</h3>
         <p className="craft-text">{s.text}</p>
         <div className="chips">{s.chips.map(c => <span key={c}>{c}</span>)}</div>
-      </Glass>)}</div>
+            </div></div>)}</div>
     </section>
   );
 }

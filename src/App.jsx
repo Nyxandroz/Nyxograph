@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { TargetCursor, PillNav, Footer } from './shared/navigation';
 import { Guard } from './shared/ui';
 import { initSounds } from './shared/sound';
+import { initFluid } from './shared/fluid';
 import { useReveal } from './shared/useReveal';
 import PatternWaves from './components/PatternWaves';
 import Loader from './sections/loader';
@@ -16,6 +17,7 @@ import Contact from './sections/contact';
 
 export default function App() {
   const [loading, setLoading] = useState(true);
+  useEffect(() => initFluid(), []);
   useEffect(() => initSounds(), []);
   useReveal(!loading);
   return <>

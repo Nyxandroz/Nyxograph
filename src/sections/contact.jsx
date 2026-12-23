@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowUpRight, ImagePlus, Mail, MessageSquare, Send, User } from 'lucide-react';
-import { GlassButton, GlassSubmit } from '../shared/ui';
+import { FluidButton } from '../shared/ui';
 import { SOCIALS, SOCIAL_LOGO } from '../shared/socials';
 import { supabase } from '../supabase';
 
@@ -53,7 +53,7 @@ function ContactForm() {
     <Field label="Nama" icon={User}><input required value={f.nama} onChange={set('nama')} placeholder="Nama Anda"/></Field>
     <Field label="Email" icon={Mail}><input required type="email" value={f.email} onChange={set('email')} placeholder="Email Anda"/></Field>
     <Field label="Pesan" icon={MessageSquare}><textarea required rows="4" value={f.pesan} onChange={set('pesan')} placeholder="Pesan Anda"/></Field>
-    <GlassSubmit type="submit" block><Send size={14}/> Kirim Pesan</GlassSubmit>
+    <FluidButton type="submit" block><Send size={14}/> Kirim Pesan</FluidButton>
   </form>;
 }
 
@@ -103,7 +103,7 @@ function Comments() {
         <label className="file-pick interactive-target"><ImagePlus size={15}/> Pilih Foto Profil<input type="file" accept="image/*" hidden onChange={pick}/></label>
         <div className="file-note">{foto && <img className="avatar" src={foto} alt="Pratinjau"/>}<small className="mono">{err || 'Ukuran file maksimal 5 MB'}</small></div>
       </div>
-      <GlassSubmit type="submit" block><Send size={14}/> Kirim Komentar</GlassSubmit>
+      <FluidButton type="submit" block><Send size={14}/> Kirim Komentar</FluidButton>
     </form>
     <ul className="comment-list">{list.map(c => <li key={c.id} className="comment-item">
       {c.foto ? <img className="avatar" src={c.foto} alt=""/> : <span className="avatar ph">{c.nama[0]?.toUpperCase()}</span>}
@@ -121,7 +121,7 @@ export default function Contact() {
         <p className="eyebrow"><span className="pulse-dot"/> OPEN FOR COLLABORATION</p>
         <h2>Have a project<br/>in <em>mind?</em></h2>
         <p className="contact-desc">Punya ide, project, atau sekadar ingin ngobrol soal kolaborasi? Mari kita wujudkan sesuatu yang menarik bersama.</p>
-        <GlassButton className="contact-cta" href={SOCIALS.instagram} target="_blank" rel="noreferrer">Hubungi Saya <ArrowUpRight size={16}/></GlassButton>
+        <FluidButton className="contact-cta" href={SOCIALS.instagram} target="_blank" rel="noreferrer">Hubungi Saya <ArrowUpRight size={16}/></FluidButton>
       </div>
       <div className="cc-grid">
         <div className="cc-left"><ContactForm/><FindMe/></div>

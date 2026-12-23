@@ -32,7 +32,11 @@ export function GlassSubmit({ children, block = false, className = '', ...props 
     <GlassSurface {...buttonGlass} width={block ? '100%' : 'auto'}>{children}</GlassSurface>
   </button>;
 }
-
+/* Tombol fluid glass (CSS ringan, tanpa GlassSurface). Dengan href = <a>, tanpa href = <button>. */
+export function FluidButton({ href, block = false, className = '', children, ...props }) {
+  const cls = `fluid-btn interactive-target ${block ? 'block' : ''} ${className}`;
+  return href ? <a className={cls} href={href} {...props}>{children}</a> : <button className={cls} {...props}>{children}</button>;
+}
 /* Pengaman error: silent = bagian yang bermasalah dilewati; tanpa silent = pesan error tampil di layar. */
 export class Guard extends React.Component {
   state = { err: null };

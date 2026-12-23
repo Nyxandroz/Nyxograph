@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Music2, Pause, Play, SkipBack, SkipForward } from 'lucide-react';
-import { GlassButton } from '../shared/ui';
+import { FluidButton } from '../shared/ui';
 import { LYRICS } from '../data/lyrics';
 import { fetchLyrics } from '../shared/lyrics';
 
@@ -169,7 +169,7 @@ export default function Soundtrack() {
         <p className="eyebrow"><Music2 size={13} style={{ verticalAlign: '-2px' }}/> MUSIC</p>
         <h2>A little music.<br/><em>A lot of ideas.</em></h2>
         <p className="muted">Musik yang menemani proses saya mengubah ide menjadi sesuatu yang nyata. Pilih cover, tekan play, dan dengarkan langsung di sini.</p>
-        <GlassButton href={PLAYLIST} target="_blank" rel="noreferrer">Daily Rotation di Spotify <ArrowUpRight size={15}/></GlassButton>
+                <FluidButton href={PLAYLIST} target="_blank" rel="noreferrer">Daily Rotation di Spotify <ArrowUpRight size={15}/></FluidButton>
       </div>
 
       <div className="mz">
