@@ -96,3 +96,16 @@
 @keyframes jelly{30%{transform:scale(1.07,.94)}60%{transform:scale(.97,1.04)}100%{transform:scale(1.03)}}
 .fluid-btn.block{display:flex;width:100%}
 @media (prefers-reduced-motion:reduce){.fluid::before,.music-card::before,.cc-plain::before,.craft-cell::before{animation:none}.fluid-btn:hover,.file-pick:hover{animation:none}}
+/* ===== [BARU 2] Navbar & filter Selected Works: buang frost + bingkai cahaya (inset glow/blur) di atas efek GlassSurface ===== */
+.gooey-shell>.glass-surface.gooey-glass{background:transparent!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)!important}
+/* ===== [BARU 2] Kotak besar "Have a project in mind?" = fluid glass seperti kartu lain ===== */
+.contact-section{isolation:isolate;background:linear-gradient(135deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 42%,rgba(255,255,255,.1) 100%),rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px) saturate(1.7) brightness(1.1);backdrop-filter:blur(14px) saturate(1.7) brightness(1.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.14),inset 0 0 26px rgba(131,242,255,.07),0 20px 44px rgba(0,0,0,.4)}
+.contact-section::before{content:"";position:absolute;inset:-30%;z-index:-1;pointer-events:none;background:radial-gradient(40% 32% at 25% 18%,rgba(255,255,255,.22),transparent 70%),radial-gradient(36% 30% at 78% 82%,rgba(131,242,255,.16),transparent 70%);animation:fluidFlow 14s ease-in-out infinite alternate}
+.contact-section::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:3;opacity:var(--fo,0);transition:opacity .3s;background:radial-gradient(circle 130px at var(--fx,50%) var(--fy,0),rgba(255,255,255,.95),rgba(131,242,255,.4) 45%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+@media (prefers-reduced-motion:reduce){.contact-section::before{animation:none}}
+/* ===== [BARU 2] Tombol Fluid/Pilih Foto: transparan (tanpa efek fluid glass) ===== */
+.fluid-btn,.file-pick{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border:1px solid rgba(255,255,255,.32)}
+.fluid-btn:hover,.file-pick:hover{animation:none;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.6);box-shadow:none}
+/* ===== [BARU 2] Animasi tekan (press) semua tombol: mengecil saat ditekan, membal saat dilepas ===== */
+.gs-link,.spec,.fluid-btn,.file-pick{transition:transform .38s cubic-bezier(.3,1.7,.5,1),box-shadow .3s,background .3s,border-color .3s}
+.gs-link:active,.spec:active,.fluid-btn:active,.file-pick:active{transform:scale(.92)!important;transition-duration:.08s}

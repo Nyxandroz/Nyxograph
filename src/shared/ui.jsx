@@ -5,8 +5,8 @@ import GlassSurface from '../components/GlassSurface';
 const GLASS = { blur: 12, brightness: 55, opacity: 0.9, backgroundOpacity: 0.08, displace: 0.5, distortionScale: -120 };
 
 /* Pembungkus kaca generik (kartu, navbar, form, dll). Isinya diletakkan di dalam. */
-export function GlassBox({ children, radius = 24, width = '100%', height = 'auto', className = '', style }) {
-  return <GlassSurface {...GLASS} width={width} height={height} borderRadius={radius} className={`gs-card ${className}`} style={style}>
+export function GlassBox({ children, radius = 24, width = '100%', height = 'auto', className = '', style, glass }) {
+  return <GlassSurface {...GLASS} {...glass} width={width} height={height} borderRadius={radius} className={`gs-card ${className}`} style={style}>
     {children}
   </GlassSurface>;
 }

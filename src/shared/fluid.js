@@ -1,5 +1,5 @@
 /* Fluid glass: melacak posisi kursor di atas kartu agar cahaya tepinya mengikuti (variabel CSS --fx/--fy/--fo). */
-const SEL = '.fluid, .music-card, .cc-plain, .craft-cell';
+const SEL = '.fluid, .music-card, .cc-plain, .craft-cell, .contact-section';
 
 export function initFluid() {
   let cur = null;
