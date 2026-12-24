@@ -109,3 +109,5 @@
 /* ===== [BARU 2] Animasi tekan (press) semua tombol: mengecil saat ditekan, membal saat dilepas ===== */
 .gs-link,.spec,.fluid-btn,.file-pick{transition:transform .38s cubic-bezier(.3,1.7,.5,1),box-shadow .3s,background .3s,border-color .3s}
 .gs-link:active,.spec:active,.fluid-btn:active,.file-pick:active{transform:scale(.92)!important;transition-duration:.08s}
+/* ===== [BARU 3] Hapus blob blur di belakang pil putih (navbar & filter Selected Works) ===== */
+.gooey-nav-container .effect.filter{display:none!important}
