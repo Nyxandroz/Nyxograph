@@ -4,6 +4,7 @@ import { X } from 'lucide-react';
 import { Glass, GlassButton, SpecularButton } from '../shared/ui';
 import GooeyGlass from '../shared/GooeyGlass';
 import { SOCIALS, SOCIAL_LOGO } from '../shared/socials';
+import { FluidButton } from '../shared/ui';
 
 /* Selected Works: papan kartu yang bisa digeser. Kartu SENGAJA tidak memakai GlassSurface (berat);
    hanya tombol filter/aksi di atas dan jendela detail yang memakai kaca. */
