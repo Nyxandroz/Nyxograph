@@ -7,7 +7,7 @@ import { supabase } from '../supabase';
 const FIND_ME = [
   { key: 'instagram', name: 'Instagram', handle: '@nyxograph' },
   { key: 'tiktok', name: 'TikTok', handle: '@whatsartc' },
-  { key: 'youtube', name: 'YouTube', handle: 'Channel YouTube' }
+  { key: 'youtube', name: 'YouTube', handle: '@nyxograph' }
 ];
 
 const ago = ts => {

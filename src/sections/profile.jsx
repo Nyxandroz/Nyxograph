@@ -48,7 +48,7 @@ export default function Profile() {
           <h2><BlurText text="Nyxograph" animateBy="letters" direction="top" delay={70} stepDuration={0.3} className="bt-line"/><em><ShinyText text="Morph Nautilos." speed={3} color="#c5f36b" shineColor="#ffffff"/></em></h2>
           <p className="role-line">MULTIMEDIA CREATOR <i/> VIDEO EDITOR <i/> VISUAL STORYTELLER</p>
           <div className="copy-rule"/>
-          <h3>About Me</h3>
+          <h3>Tentang Saya</h3>
           <CipherText as="p" text="Saya multimedia creator yang tumbuh dari kebiasaan menggambar dan mencoret ide di atas kertas. Dari sketsa-sketsa itu, saya menemukan minat pada seni visual, videografi, desain grafis, dan storytelling."/>
           <CipherText as="p" duration={1.8} text="Bagi saya visual bukan sekadar estetika, tapi cara menyampaikan ide, pesan, dan cerita yang bermakna. Setiap karya dimulai dari satu garis pertama: ide yang digambar, lalu dihidupkan."/>
           <a href="#experience" className="inline-link">EXPLORE MY JOURNEY <ArrowUpRight size={15}/></a>

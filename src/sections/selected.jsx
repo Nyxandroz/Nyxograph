@@ -192,9 +192,9 @@ export default function Selected() {
           <div className="pm-social">
             <span className="mono">LIHAT DI SOSIAL MEDIA</span>
             <div className="pm-social-btns">
-              <GlassButton href={SOCIALS.instagram} target="_blank" rel="noreferrer"><img className="soc-ico" src={SOCIAL_LOGO.instagram} alt=""/> Instagram</GlassButton>
-              <GlassButton href={SOCIALS.tiktok} target="_blank" rel="noreferrer"><img className="soc-ico" src={SOCIAL_LOGO.tiktok} alt=""/> TikTok</GlassButton>
-              <GlassButton href={SOCIALS.youtube} target="_blank" rel="noreferrer"><img className="soc-ico" src={SOCIAL_LOGO.youtube} alt=""/> YouTube</GlassButton>
+              <FluidButton href={SOCIALS.instagram} target="_blank" rel="noreferrer"><img className="soc-ico" src={SOCIAL_LOGO.instagram} alt=""/> Instagram</FluidButton>
+              <FluidButton href={SOCIALS.tiktok} target="_blank" rel="noreferrer"><img className="soc-ico" src={SOCIAL_LOGO.tiktok} alt=""/> TikTok</FluidButton>
+              <FluidButton href={SOCIALS.youtube} target="_blank" rel="noreferrer"><img className="soc-ico" src={SOCIAL_LOGO.youtube} alt=""/> YouTube</FluidButton>
             </div>
           </div>
         </div>
